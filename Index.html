@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Manchy Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #ff6600;
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: yellow;
+        }
+
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: #ff6600;
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e65c00;
+        }
+
+        section {
+            padding: 70px 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 40px;
+            color: #ff6600;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .price {
+            color: #ff6600;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .cart-btn {
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: #e65c00;
+        }
+
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            color: #ff6600;
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .contact-form button {
+            width: 100%;
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background-color: #e65c00;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            section {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">The Manchy</div>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#cart">Cart</a></li>
+                <li><a href="#checkout">Checkout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to The Manchy Store</h1>
+            <p>Delicious meals and fast delivery at affordable prices</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Our Products</h2>
+
+        <div class="products">
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop" alt="Burger">
+                <div class="product-info">
+                    <h3>Cheese Burger</h3>
+                    <p class="price">M85</p>
+                    <button class="cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop" alt="Pizza">
+                <div class="product-info">
+                    <h3>Pepperoni Pizza</h3>
+                    <p class="price">M120</p>
+                    <button class="cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?q=80&w=1200&auto=format&fit=crop" alt="Chicken">
+                <div class="product-info">
+                    <h3>Fried Chicken</h3>
+                    <p class="price">M95</p>
+                    <button class="cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop" alt="Kota">
+                <div class="product-info">
+                    <h3>Kota Special</h3>
+                    <p class="price">M70</p>
+                    <button class="cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=1200&auto=format&fit=crop" alt="Milkshake">
+                <div class="product-info">
+                    <h3>Milkshake</h3>
+                    <p class="price">M35</p>
+                    <button class="cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Chips">
+                <div class="product-info">
+                    <h3>Chips Combo</h3>
+                    <p class="price">M45</p>
+                    <button class="cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about">
+
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Restaurant">
+
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>
+                    The Manchy Store is an online food business that provides quality meals and excellent customer service. Our mission is to deliver delicious food quickly and affordably using modern e-commerce technology.
+                </p>
+
+                <p>
+                    We specialize in burgers, pizza, fried chicken, chips, milkshakes, and kota meals. Our website is designed to help customers browse products, add items to the cart, and place orders easily.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+
+        <div class="contact-form">
+            <form>
+                <input type="text" placeholder="Enter your full name" required>
+
+                <input type="email" placeholder="Enter your email" required>
+
+                <textarea rows="6" placeholder="Write your message"></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="cart">
+        <h2 class="section-title">Shopping Cart</h2>
+
+        <div style="max-width:900px; margin:auto; background:white; padding:30px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+            <table style="width:100%; border-collapse:collapse; text-align:center;">
+                <tr style="background:#ff6600; color:white;">
+                    <th style="padding:15px;">Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+
+                <tr>
+                    <td style="padding:15px;">Cheese Burger</td>
+                    <td>M85</td>
+                    <td>1</td>
+                    <td>M85</td>
+                </tr>
+
+                <tr>
+                    <td style="padding:15px;">Pepperoni Pizza</td>
+                    <td>M120</td>
+                    <td>1</td>
+                    <td>M120</td>
+                </tr>
+            </table>
+
+            <div style="text-align:right; margin-top:20px;">
+                <h3>Total Amount: M205</h3>
+                <button class="cart-btn" style="margin-top:15px; padding:15px 25px;">Proceed to Checkout</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="checkout">
+        <h2 class="section-title">Checkout Page</h2>
+
+        <div style="max-width:800px; margin:auto; background:white; padding:40px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+            <form>
+
+                <h3 style="margin-bottom:20px; color:#ff6600;">Billing Details</h3>
+
+                <input type="text" placeholder="Full Name" required style="width:100%; padding:15px; margin-bottom:20px; border:1px solid #ccc; border-radius:5px;">
+
+                <input type="email" placeholder="Email Address" required style="width:100%; padding:15px; margin-bottom:20px; border:1px solid #ccc; border-radius:5px;">
+
+                <input type="text" placeholder="Phone Number" required style="width:100%; padding:15px; margin-bottom:20px; border:1px solid #ccc; border-radius:5px;">
+
+                <input type="text" placeholder="Home Address" required style="width:100%; padding:15px; margin-bottom:20px; border:1px solid #ccc; border-radius:5px;">
+
+                <select style="width:100%; padding:15px; margin-bottom:20px; border:1px solid #ccc; border-radius:5px;">
+                    <option>Select Payment Method</option>
+                    <option>Cash on Delivery</option>
+                    <option>PayPal</option>
+                    <option>Visa Card</option>
+                </select>
+
+                <h3 style="margin-bottom:20px; color:#ff6600;">Order Summary</h3>
+
+                <p style="margin-bottom:10px;">Cheese Burger - M85</p>
+                <p style="margin-bottom:10px;">Pepperoni Pizza - M120</p>
+
+                <hr style="margin:20px 0;">
+
+                <h2 style="margin-bottom:20px;">Total: M205</h2>
+
+                <button type="submit" class="btn" style="border:none; cursor:pointer; width:100%;">Place Order</button>
+
+            </form>
+
+        </div>
+    </section>
+ <footer>
+        <p>© 2026 The Manchy Store | Designed for WordPress E-commerce Assignment</p>
+    </footer> 
+</body>
+</html>
